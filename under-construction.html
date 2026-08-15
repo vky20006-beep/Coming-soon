@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0D0D0D">
+  
+  <!-- Primary & SEO Meta Tags -->
+  <title>Online Booking & Payments Coming Soon — PlayX Sports Club</title>
+  <meta name="title" content="Online Booking & Payments Coming Soon — PlayX Sports Club">
+  <meta name="description" content="Instant slot booking and Razorpay payments (UPI & Cards) are coming soon to PlayX Sports Club. Call or WhatsApp us to reserve your court slot directly.">
+  
+  <!-- Open Graph / WhatsApp / Facebook Link Previews -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://playx.in/under-construction.html">
+  <meta property="og:title" content="Online Booking & Payments Coming Soon — PlayX Sports Club">
+  <meta property="og:description" content="Instant slot booking & UPI/Card payments via Razorpay are currently in progress. Contact us directly on WhatsApp or Call to reserve your slot now!">
+  <meta property="og:image" content="https://playx.in/assets/og-preview.jpg">
+
+  <!-- Twitter Meta Tags -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Online Booking & Payments Coming Soon — PlayX Sports Club">
+  <meta name="twitter:description" content="Instant slot booking & UPI/Card payments are under construction. Call or WhatsApp PlayX Sports Club to book your slot!">
+
+  <!-- Google Fonts: Instrument Sans (Headings) & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ============================================================
+       PLAYX SPORTS CLUB — DESIGN SYSTEM TOKENS
+       ============================================================ */
+    :root {
+      --c-black: #0D0D0D;
+      --c-surface: #1A1A1A;
+      --c-surface-alt: #141414;
+      --c-border: #2A2A2A;
+      --c-text: #F5F5F0;
+      --c-text-muted: #888888;
+      --c-accent: #00B4D8;
+      --c-accent2: #FFB703;
+      --c-white: #FFFFFF;
+      --c-cyan: #00E5FF;
+      --c-cyan-glow: rgba(0, 229, 255, 0.25);
+      --c-accent-glow: rgba(0, 180, 216, 0.2);
+      --c-accent2-glow: rgba(255, 183, 3, 0.2);
+      
+      --ff-display: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+      --ff-body: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    /* Reset & Base Settings */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: var(--c-black);
+      color: var(--c-text);
+      font-family: var(--ff-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    /* Full height center layout */
+    .page-wrapper {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2rem 1.25rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Ambient Background Effects (Pure CSS Radial Glows & Grid Pattern) */
+    .bg-ambient {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-glow-1 {
+      position: absolute;
+      top: -15%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(0, 229, 255, 0.15) 0%, rgba(0, 180, 216, 0.08) 40%, rgba(13, 13, 13, 0) 70%);
+      border-radius: 50%;
+      filter: blur(60px);
+      animation: pulseGlow 8s ease-in-out infinite alternate;
+    }
+
+    .bg-glow-2 {
+      position: absolute;
+      bottom: -20%;
+      right: 10%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(255, 183, 3, 0.12) 0%, rgba(255, 183, 3, 0.03) 45%, rgba(13, 13, 13, 0) 70%);
+      border-radius: 50%;
+      filter: blur(70px);
+      animation: pulseGlow 10s ease-in-out infinite alternate-reverse;
+    }
+
+    .bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 75%);
+      -webkit-mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 75%);
+    }
+
+    /* Brand Header Logo */
+    .brand-header {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      animation: fadeInDown 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .brand-logo {
+      font-family: var(--ff-display);
+      font-weight: 800;
+      font-size: 1.75rem;
+      letter-spacing: 0.04em;
+      color: var(--c-white);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.1em;
+    }
+
+    .brand-logo span {
+      color: var(--c-cyan);
+      text-shadow: 0 0 15px rgba(0, 229, 255, 0.6);
+    }
+
+    .badge-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--c-surface-alt);
+      border: 1px solid var(--c-border);
+      color: var(--c-text-muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.85rem;
+      border-radius: 100px;
+    }
+
+    .badge-tag .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--c-cyan);
+      box-shadow: 0 0 10px var(--c-cyan);
+      animation: blinkDot 1.5s infinite ease-in-out;
+    }
+
+    /* Card Container */
+    .construction-card {
+      width: 100%;
+      max-width: 680px;
+      background: linear-gradient(145deg, rgba(26, 26, 26, 0.85) 0%, rgba(20, 20, 20, 0.95) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--c-border);
+      border-radius: 24px;
+      padding: clamp(2rem, 5vw, 3.25rem);
+      text-align: center;
+      box-shadow: 
+        0 20px 50px rgba(0, 0, 0, 0.5),
+        0 0 40px rgba(0, 229, 255, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      margin: auto 0;
+      position: relative;
+      overflow: hidden;
+      animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s backwards;
+    }
+
+    .construction-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 15%;
+      right: 15%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--c-cyan), var(--c-accent2), transparent);
+      opacity: 0.8;
+    }
+
+    /* Glowing Animated Tool/Payment Icon */
+    .icon-container {
+      position: relative;
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 2rem auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-glow-ring {
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, var(--c-cyan), var(--c-accent), var(--c-accent2), var(--c-cyan));
+      filter: blur(12px);
+      opacity: 0.45;
+      animation: spinRing 8s linear infinite;
+    }
+
+    .icon-box {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: var(--c-surface-alt);
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--c-cyan);
+      box-shadow: inset 0 0 20px rgba(0, 229, 255, 0.15);
+      animation: floatIcon 4s ease-in-out infinite;
+    }
+
+    .icon-box svg {
+      width: 42px;
+      height: 42px;
+      stroke: var(--c-cyan);
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      filter: drop-shadow(0 0 8px rgba(0, 229, 255, 0.5));
+    }
+
+    /* Typography */
+    .main-heading {
+      font-family: var(--ff-display);
+      font-size: clamp(1.85rem, 4.5vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--c-white);
+      letter-spacing: -0.02em;
+      margin-bottom: 1.15rem;
+    }
+
+    .sub-text {
+      color: var(--c-text-muted);
+      font-size: clamp(0.95rem, 1.6vw, 1.08rem);
+      line-height: 1.65;
+      max-width: 540px;
+      margin: 0 auto 2rem auto;
+      font-weight: 400;
+    }
+
+    .sub-text strong {
+      color: var(--c-text);
+      font-weight: 600;
+    }
+
+    /* Upcoming Features Badge Grid */
+    .features-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .feature-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--c-border);
+      border-radius: 100px;
+      padding: 0.4rem 0.9rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--c-text);
+      transition: border-color 0.3s ease, background 0.3s ease;
+    }
+
+    .feature-chip:hover {
+      border-color: rgba(0, 229, 255, 0.4);
+      background: rgba(0, 229, 255, 0.05);
+    }
+
+    .feature-chip svg {
+      width: 15px;
+      height: 15px;
+      stroke: var(--c-accent2);
+      flex-shrink: 0;
+    }
+
+    /* Direct Contact Button */
+    .action-group {
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      max-width: 360px;
+      margin: 0 auto;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      padding: 0.95rem 1.6rem;
+      border-radius: 12px;
+      font-family: var(--ff-body);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      width: 100%;
+      text-align: center;
+    }
+
+    .btn--whatsapp {
+      background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+      color: var(--c-white);
+      border: none;
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.25);
+    }
+
+    .btn--whatsapp:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(37, 211, 102, 0.38);
+      filter: brightness(1.06);
+    }
+
+    .btn svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* Footer Copyright Notice */
+    .brand-footer {
+      margin-top: 2rem;
+      font-size: 0.8rem;
+      color: rgba(245, 245, 240, 0.4);
+      text-align: center;
+      animation: fadeIn 1s ease 0.3s backwards;
+    }
+
+    /* Keyframe Animations */
+    @keyframes pulseGlow {
+      0% { transform: translateX(-50%) scale(0.95); opacity: 0.6; }
+      100% { transform: translateX(-50%) scale(1.1); opacity: 0.95; }
+    }
+
+    @keyframes blinkDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.75); }
+    }
+
+    @keyframes spinRing {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    @keyframes floatIcon {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Pure CSS Ambient Glow Backdrop -->
+  <div class="bg-ambient" aria-hidden="true">
+    <div class="bg-glow-1"></div>
+    <div class="bg-glow-2"></div>
+    <div class="bg-grid"></div>
+  </div>
+
+  <div class="page-wrapper">
+    <!-- Header Brand Section -->
+    <header class="brand-header">
+      <a href="index.html" class="brand-logo" aria-label="PlayX Sports Club Home">
+        PLAY<span>X</span>
+      </a>
+      <div class="badge-tag">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>Razorpay Integration</span>
+      </div>
+    </header>
+
+    <!-- Main Card Content -->
+    <main class="construction-card" role="main">
+      
+      <!-- Glowing Tool & Payment Icon -->
+      <div class="icon-container" aria-hidden="true">
+        <div class="icon-glow-ring"></div>
+        <div class="icon-box">
+          <!-- Calendar & Payment Card Tool Icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <rect x="2" y="5" width="20" height="15" rx="3" />
+            <line x1="2" y1="10" x2="22" y2="10" />
+            <path d="M7 15h3" />
+            <circle cx="17" cy="15" r="1.5" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Main Headline -->
+      <h1 class="main-heading">Online Booking &amp; Payments Coming Soon</h1>
+
+      <!-- Description Subtext -->
+      <p class="sub-text">
+        We are actively setting up our instant slot booking system and automated <strong>Razorpay payment gateway</strong> (UPI, Cards &amp; NetBanking).
+        <br><br>
+        In the meantime, you can reserve your court or turf slot immediately by messaging us directly on WhatsApp:
+      </p>
+
+      <!-- Upcoming Features Chips -->
+      <div class="features-grid" aria-label="Upcoming system capabilities">
+        <div class="feature-chip">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+          Instant Slot Lock
+        </div>
+        <div class="feature-chip">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+          UPI &amp; Card Payments
+        </div>
+        <div class="feature-chip">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+          Instant WhatsApp Confirmation
+        </div>
+      </div>
+
+      <!-- Action Button (WhatsApp Only) -->
+      <div class="action-group">
+        <!-- EDIT PHONE NUMBER BELOW: Replace 919651109988 with your official phone number if needed -->
+        <a href="https://wa.me/919651109988?text=Hi%20PlayX%20Sports%20Club,%20I%20would%20like%20to%20book%20a%20slot." class="btn btn--whatsapp" target="_blank" rel="noopener noreferrer">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+          </svg>
+          <span>WhatsApp (+91 9651109988)</span>
+        </a>
+      </div>
+
+    </main>
+
+    <!-- Brand Footer -->
+    <footer class="brand-footer" role="contentinfo">
+      <p>&copy; PlayX Sports Club. All rights reserved.</p>
+    </footer>
+  </div>
+
+</body>
+</html>

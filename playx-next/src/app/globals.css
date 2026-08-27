@@ -117,7 +117,10 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  /* smooth scroll disabled globally — the frame-sequence scroll animation needs
+     instantaneous window.scrollY reads; smooth-scrolling offsets those reads.
+     Individual anchor links use scroll-margin-top for offset compensation. */
+  scroll-behavior: auto;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-size: 16px;
@@ -650,11 +653,13 @@ h5 {
 }
 
 .intro__canvas {
+  /* Canvas is sized by JS to exactly cover the viewport.
+     Position it at 0,0; no centering transform needed.
+     display:block removes the ~4px inline baseline gap. */
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  /* Sized by JS to cover viewport */
+  top: 0;
+  left: 0;
+  display: block;
 }
 
 /* Dark vignette overlay so text is always readable */

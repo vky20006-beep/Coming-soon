@@ -2,31 +2,35 @@
 
 import { useFrameSequence, SPORT_SEGMENTS } from '@/hooks/useFrameSequence';
 import { Loader } from '@/components/ui/Loader';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { INTRO_CAPTIONS } from '@/data/sports';
 
 export function Hero() {
   const { loadingPercent, isLoaded, activeSport, introRef, canvasRef } = useFrameSequence();
   const [scrollCueHidden, setScrollCueHidden] = useState(false);
+  const scrollCueHiddenRef = useRef(false);
 
   useEffect(() => {
     const onScroll = () => {
       if (!introRef.current) return;
-      const rect = introRef.current.getBoundingClientRect();
-      const scrolled = -rect.top;
+      const scrolled  = window.scrollY - introRef.current.offsetTop;
       const maxScroll = introRef.current.offsetHeight - window.innerHeight;
+      if (maxScroll <= 0) return;
+
       const progress = Math.max(0, Math.min(1, scrolled / maxScroll));
 
-      if (!scrollCueHidden && progress > 0.05) {
+      if (!scrollCueHiddenRef.current && progress > 0.04) {
+        scrollCueHiddenRef.current = true;
         setScrollCueHidden(true);
-      } else if (scrollCueHidden && progress <= 0.02) {
+      } else if (scrollCueHiddenRef.current && progress <= 0.02) {
+        scrollCueHiddenRef.current = false;
         setScrollCueHidden(false);
       }
     };
 
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
-  }, [scrollCueHidden, introRef]);
+  }, [introRef]);
 
   return (
     <>
@@ -34,8 +38,13 @@ export function Hero() {
 
       <section className="intro" id="intro" ref={introRef}>
         <div className="intro__sticky">
-          <canvas className="intro__canvas" id="intro-canvas" aria-label="Sports animation" ref={canvasRef}></canvas>
-          <div className="intro__overlay"></div>
+          <canvas
+            className="intro__canvas"
+            id="intro-canvas"
+            aria-label="Sports animation"
+            ref={canvasRef}
+          />
+          <div className="intro__overlay" />
 
           {/* Sport text overlays */}
           {INTRO_CAPTIONS.map((cap) => (
@@ -65,17 +74,22 @@ export function Hero() {
                 data-sport={seg.id}
               >
                 <span className="intro__progress-label">
-                  {seg.id === 'tabletennis' ? 'Table Tennis' : seg.id.charAt(0).toUpperCase() + seg.id.slice(1)}
+                  {seg.id === 'tabletennis'
+                    ? 'Table Tennis'
+                    : seg.id.charAt(0).toUpperCase() + seg.id.slice(1)}
                 </span>
-                <span className="intro__progress-tick"></span>
+                <span className="intro__progress-tick" />
               </div>
             ))}
           </div>
 
           {/* Scroll cue */}
-          <div className={`intro__scroll-cue ${scrollCueHidden ? 'is-hidden' : ''}`} id="scroll-cue">
+          <div
+            className={`intro__scroll-cue ${scrollCueHidden ? 'is-hidden' : ''}`}
+            id="scroll-cue"
+          >
             <span>Scroll to explore</span>
-            <div className="intro__scroll-line"></div>
+            <div className="intro__scroll-line" />
           </div>
         </div>
       </section>
